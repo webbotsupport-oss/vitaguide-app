@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VitaGuide</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{background:linear-gradient(180deg,#dcdcdc,#8d8d8d) fixed;color:#0b0b0b;font:15px/1.5 -apple-system,"Segoe UI",system-ui,sans-serif;padding:14px 12px 110px;max-width:460px;margin:auto}
+h1{font-size:34px;font-weight:600;letter-spacing:-.5px;line-height:1.1}h2{font-size:20px;font-weight:600;margin:6px 6px 4px}
+p,li{color:#3c3c3c}ul{padding-left:18px}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+.card{background:linear-gradient(145deg,#efefef,#bdbdbd);border:1px solid #ffffffaa;border-radius:28px;padding:20px;margin-top:10px;box-shadow:0 10px 24px #0002}
+.hero{background:linear-gradient(180deg,#000,#242424);border-color:#ffffff30;color:#fff}
+.hero p,.hero li{color:#bbb}
+.cover{height:320px;position:relative;overflow:hidden;border-radius:34px;background:radial-gradient(circle at 50% 35%,#fff,#cfcfcf 45%,#222);display:flex;align-items:flex-end;padding:22px;color:#fff}
+.orb{position:absolute;left:50%;top:26px;width:190px;height:190px;margin-left:-95px;border-radius:46% 54% 52% 48%;background:conic-gradient(from 200deg,#111,#f4f4f4,#555,#fff,#222,#bbb,#111);box-shadow:inset 0 0 30px #fff9,inset -14px -20px 36px #000a,0 24px 40px #0006}
+.cover div:last-child{position:relative}
+.badge{display:inline-block;background:#ffffff33;backdrop-filter:blur(8px);border-radius:99px;padding:3px 12px;font-size:12px;margin-bottom:6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.tile{text-align:left;min-height:128px;border-radius:28px;padding:18px;background:linear-gradient(145deg,#efefef,#b4b4b4);border:1px solid #ffffffaa;font-weight:600}
+.tile span{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;margin-bottom:12px;font-size:22px;filter:grayscale(1);background:linear-gradient(135deg,#fff,#777)}
+.cta{width:100%;margin-top:14px;padding:15px;border-radius:99px;background:#000;color:#fff;font-weight:600}
+.hero .cta{background:#fff;color:#000}
+.row{width:100%;display:flex;justify-content:space-between;margin-top:8px;padding:18px 20px;border-radius:22px;background:#e4e4e4;border:2px solid transparent}
+.row.on{border-color:#000;background:#fff}
+.words{font-size:20px;letter-spacing:1px;font-weight:600;margin:16px 0;text-align:center}
+.plan{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding:16px 18px;border-radius:20px;border:2px solid #000;background:#eee;font-weight:600}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));display:flex;gap:10px;padding:8px;border-radius:99px;background:#050505;box-shadow:0 12px 28px #0006}
+nav button{width:52px;height:52px;border-radius:50%;background:#333;color:#aaa;font-size:21px}
+nav button.on{background:linear-gradient(135deg,#eee,#777);color:#000}
+section{display:none}section.on{display:block}
+small{display:block;color:#222;margin:14px 8px 0;font-size:12px;text-align:center}
+</style>
+</head>
+<body>
+
+<section id="home" class="on">
+  <div class="cover"><div class="orb"></div><div><span class="badge">✦ Wellness</span><h1 id="hello">VitaGuide</h1></div></div>
+  <div class="card hero"><h2>Сегодня</h2><p id="progress" style="margin:0 6px"></p></div>
+  <div class="grid">
+    <button class="tile" data-go="food"><span>🥗</span>Питание</button>
+    <button class="tile" data-go="vitamins"><span>💊</span>Витамины и минералы</button>
+    <button class="tile" data-go="brain"><span>🧠</span>Тренировка мозга</button>
+    <button class="tile" data-go="habits"><span>📊</span>Привычки</button>
+  </div>
+  <small>VitaGuide — информационный сервис, а не медицинское учреждение. Материалы не заменяют консультацию врача.</small>
+</section>
+
+<section id="food">
+  <h2>🥗 Питание</h2>
+  <div class="card"><ul>
+    <li>Включайте в рацион разные группы продуктов.</li>
+    <li>Ешьте регулярно, прислушивайтесь к голоду и насыщению.</li>
+    <li>Пейте воду в течение дня.</li>
+    <li>Не делите продукты на «хорошие» и «плохие».</li>
+  </ul></div>
+  <small>Это общая информация, а не персональный план питания.</small>
+</section>
+
+<section id="vitamins">
+  <h2>💊 Витамины и минералы</h2>
+  <div class="card"><p>Витамины и минералы выполняют разные функции. Потребности зависят от возраста, питания и состояния здоровья.</p></div>
+  <div class="card"><p>По симптомам нельзя надёжно определить дефицит. Вопросы об анализах, добавках и дозировках обсуждайте с врачом.</p></div>
+</section>
+
+<section id="brain">
+  <h2>🧠 Тренировка памяти</h2>
+  <div class="card">
+    <p id="task">Запомните пять слов, затем повторите их по памяти.</p>
+    <div class="words" id="words"></div>
+    <button class="cta" id="play">Начать</button>
+  </div>
+</section>
+
+<section id="habits">
+  <h2>📊 Привычки на сегодня</h2>
+  <div id="list"></div>
+</section>
+
+<section id="premium">
+  <h2>⭐ VitaGuide Premium</h2>
+  <div class="card hero"><ul>
+    <li>Расширенные материалы</li>
+    <li>Упражнения без дневного лимита</li>
+    <li>Ответы помощника без лимита</li>
+    <li>Любое количество привычек</li>
+  </ul></div>
+  <div class="card"><div class="plan"><span>● 30 дней</span><span>100 Stars · ≈199 ₽</span></div><p style="margin-top:12px">Оформить можно в чате с ботом, кнопка «⭐ Подписка».</p>
+  <button class="cta" id="back">Вернуться в чат</button></div>
+</section>
+
+<nav>
+  <button class="on" data-go="home" aria-label="Главная">✦</button>
+  <button data-go="brain" aria-label="Тренировка">◎</button>
+  <button data-go="habits" aria-label="Привычки">✓</button>
+  <button data-go="premium" aria-label="Premium">★</button>
+</nav>
+
+<script>
+const tg = window.Telegram && window.Telegram.WebApp;
+const $ = id => document.getElementById(id);
+if (tg) {
+  tg.ready(); tg.expand();
+  const name = tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.first_name;
+  if (name) $('hello').textContent = 'Здравствуйте, ' + name;
+}
+function go(id){
+  document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === id));
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.go === id));
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
+$('back').onclick = () => { if (tg) tg.close(); };
+
+const habits = [['water','💧 Вода'],['reading','📖 Чтение'],['walk','🚶 Прогулка'],['pause','🧘 Пауза']];
+const key = 'vg-' + new Date().toLocaleDateString('ru-RU');
+let done = [];
+try { done = JSON.parse(localStorage.getItem(key)) || []; } catch (e) {}
+function draw(){
+  $('list').innerHTML = '';
+  habits.forEach(([id,label]) => {
+    const b = document.createElement('button');
+    const on = done.includes(id);
+    b.className = 'row' + (on ? ' on' : '');
+    b.innerHTML = '<span>' + label + '</span><span>' + (on ? '✓' : '○') + '</span>';
+    b.onclick = () => {
+      done = on ? done.filter(x => x !== id) : [...done, id];
+      try { localStorage.setItem(key, JSON.stringify(done)); } catch (e) {}
+      draw();
+    };
+    $('list').appendChild(b);
+  });
+  $('progress').textContent = 'Отмечено привычек: ' + done.length + ' из ' + habits.length;
+}
+draw();
+
+const pool = ['ЛИМОН','МОСТ','КНИГА','ОБЛАКО','ЧАСЫ','РЕКА','КЛЮЧ','САД','ЛАМПА','ПАРУС','КАМЕНЬ','СНЕГ'];
+let step = 0, words = [];
+$('play').onclick = () => {
+  if (step === 0) {
+    words = [...pool].sort(() => Math.random() - .5).slice(0,5);
+    $('words').textContent = words.join(' · ');
+    $('task').textContent = 'Запоминайте. Когда будете готовы, спрячьте слова.';
+    $('play').textContent = 'Спрятать слова';
+  } else if (step === 1) {
+    $('words').textContent = '? · ? · ? · ? · ?';
+    $('task').textContent = 'Назовите слова по памяти, потом проверьте себя.';
+    $('play').textContent = 'Показать ответ';
+  } else {
+    $('words').textContent = words.join(' · ');
+    $('task').textContent = 'Сколько получилось вспомнить?';
+    $('play').textContent = 'Ещё раз';
+  }
+  step = step === 2 ? 0 : step + 1;
+};
+</script>
+</body>
+</html>
